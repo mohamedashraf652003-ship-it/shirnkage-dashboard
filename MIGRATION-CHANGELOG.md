@@ -240,6 +240,13 @@ The post-Phase-4 audit listed 10 items: 6 conflicts (1–6) and 4 unapproved add
   - The other 153 views are identical, character for character.
   - No percentage remains in the Data Quality tiles. No errors. Reconciliation passes in every period. The page renders from `file://`.
 
+## 2026-12-10 · Hosting on Vercel (owner request)
+
+- **Decision relied on:** the owner asked for the project to be pushed to GitHub and deployed on Vercel. This changes how T1 ("opens from `file://`") is delivered. The T1 wording in `docs/02` §6 is **not yet amended**: it needs the owner's recorded decision.
+- **Change:** new root `index.html`, a landing page with links to the deck, the demo dashboard and the real-data dashboard. It shows the PROPOSED and DEMO labels and has no figures, KPIs or business logic.
+- **Unchanged:** every other file. The pages still open from `file://`.
+- **Hosting:** Vercel project `shirnkage-dashboard`, deployed from the `main` branch with no build step.
+
 ## Still open (outside this migration)
 
 - None from the audit. Business items still pending: M1, H1, Q8, G1, S1, B, A, C, D (see docs/02 §6).
