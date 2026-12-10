@@ -242,10 +242,49 @@ The post-Phase-4 audit listed 10 items: 6 conflicts (1–6) and 4 unapproved add
 
 ## 2026-12-10 · Hosting on Vercel (owner request)
 
-- **Decision relied on:** the owner asked for the project to be pushed to GitHub and deployed on Vercel. This changes how T1 ("opens from `file://`") is delivered. The T1 wording in `docs/02` §6 is **not yet amended**: it needs the owner's recorded decision.
+- **Decision relied on:** the owner asked for the project to be pushed to GitHub and deployed on Vercel. This changes how T1 ("opens from `file://`") is delivered. The T1 wording in `docs/02` §6 is **not yet amended**: it needs the owner's recorded decision. *(✏ 2026-12-10: amended by L1, see the entry below.)*
 - **Change:** new root `index.html`, a landing page with links to the deck, the demo dashboard and the real-data dashboard. It shows the PROPOSED and DEMO labels and has no figures, KPIs or business logic.
 - **Unchanged:** every other file. The pages still open from `file://`.
 - **Hosting:** Vercel project `shirnkage-dashboard`, deployed from the `main` branch with no build step.
+
+## 2026-12-10 · Live Odoo dashboard (owner decisions L1–L5)
+
+- **Decisions relied on:** L1–L5 in `docs/02` §6 (recorded 2026-12-10). T1, T5 and H are marked ✏ amended. H1 and R6 are marked as partly answered.
+- **Archive:** `archive/v2-demo-and-upload-2026-12-10/` is a frozen copy of the earlier state: `presentation/`, `dashboard/`, root `index.html`, `README.md`, `CLAUDE.md`, this file, `tests/` and `docs/02`.
+- **Removed:**
+  - `presentation/`: the deck, the demo dashboard and the demo data
+  - `dashboard/`: the XLSX upload dashboard, the XLSX reader and the test profile
+- **Moved, content unchanged:**
+  - `dashboard/engine-v2.js` → `engine/engine-v2.js`
+  - `dashboard/config.js` → `engine/config.js` (kept for the tests' "real config NOT SET" checks)
+- **Added:**
+
+  | File | What it does |
+  |------|--------------|
+  | `index.html`, `assets/live-dashboard.js`, `assets/live.css` | The live dashboard: the former demo dashboard's screens, fed from Odoo. LIVE ribbon, PROPOSED labels kept, a Refresh button. Long line tables show the first 500 lines; their totals use every line |
+  | `assets/live-config.js` | Mapping for the Odoo feed: Warehouse = `[MDC] ` locations (L2), ADJ = `Virtual Locations/Inventory adjustment` (L3). RTV / Pull Back are NOT SET (Q8) |
+  | `assets/live-data.js` | Loads `api/data` and the Reference Master, then runs `engine-v2.js` |
+  | `api/data.js` | Vercel Function, read-only. Reads MDC ⇄ ADJ done moves (default: from the 1st of the month two months back), the unit cost from the valuation layers (decision I) and the snapshots |
+  | `api/snapshot.js` | Daily cron: Σ value of MDC internal stock → private Blob (L5) |
+  | `api/_lib/` | Odoo client (only `search_read`, `read` and `read_group` are allowed), the scope ids (MDC 30, ADJ 14; names checked on every run) and the snapshot store |
+  | `package.json`, `vercel.json`, `.gitignore` | `@vercel/blob`, the function limits and the cron at 20:00 UTC |
+- **Unchanged:**
+  - `engine-v2.js` and every KPI formula and classification rule
+  - the Reference Master
+  - `docs/` (apart from the §6 entries above), `templates/`, `sample_data/` and `tools/`
+- **Behaviour to note:**
+  - Every line shows under "No valid reference" (L4).
+  - Odoo moves with quantity 0 ("Product Quantity Confirmed") are Unclassified – Invalid Quantity (R9).
+  - The Shrinkage Rate is n/a until snapshots exist (W3c).
+- **Verified:**
+
+  | Check | Result |
+  |-------|--------|
+  | `tests/engine-v2.test.html` from `file://` | 48 / 48 |
+  | `api/data.js` against a mock Odoo shaped like real ninoskids18 records | Cairo dates, including the UTC midnight edge; Missing Cost when a move has no layer; MDC labels |
+  | Dashboard rendered with that feed, all 10 tabs, weekly and monthly | No JS errors, no NaN; LIVE and PROPOSED shown; no DEMO text |
+  | Mock November totals | Loss 37,500 and Gain 10,800, as expected |
+  | Error state | Shows the configuration message and no figures |
 
 ## Still open (outside this migration)
 

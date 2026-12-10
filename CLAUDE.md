@@ -11,16 +11,20 @@ report the difference, and don't fix it silently.
 - **Objective:** measure and follow up warehouse stock shrinkage from Odoo adjustment data. Every
   adjustment is classified as Loss or Gain, grouped by Reference Code, and reported weekly and monthly.
 - **Deliverables:**
-  - an offline real-data dashboard (`dashboard/`)
-  - a management presentation and demo dashboard (`presentation/`) that use DEMO DATA only
+  - the live dashboard (root `index.html`): Odoo read live, Warehouse MDC only (L1–L3)
+  - *(✏ 2026-12-10: the presentation, the demo dashboard and the upload dashboard were removed; see
+    `archive/v2-demo-and-upload-2026-12-10/`)*
 - **Scope (P1, approved):** the **warehouse only**. All retail branches and Store Operations are excluded.
   There is no branch-level reporting and there are no branch responsibilities.
-- **Data source (H, approved):** Odoo, exported as XLSX.
-- **Technology (T1, approved):** plain offline HTML/JS. No install, no upload, no third-party libraries.
-  It opens from `file://` in Edge or Chrome.
-- **Demo data and real data never mix (T5):**
-  - The demo is labelled **DEMO DATA – NOT ACTUAL COMPANY RESULTS** on every screen.
-  - The real dashboard never shows demo data.
+- **Data source (H, ✏ amended by L1):** Odoo, read live and read-only through a Vercel Function (`api/data.js`).
+- **Technology (T1, ✏ amended by L1):** plain HTML/JS with no third-party browser libraries, hosted on Vercel
+  (project `shirnkage-dashboard`, deployed from `main`). Odoo credentials live only in Vercel environment variables.
+- **Demo data and real data never mix (T5, ✏ amended 2026-12-10):** there is no demo data any more. The live
+  dashboard shows only Odoo data. If Odoo can't be read, it shows an error and no figures.
+- **Live scope (L2–L5):**
+  - Warehouse = MDC (id 30); ADJ = "Virtual Locations/Inventory adjustment" (id 14).
+  - Every line shows under "No valid reference" (L4).
+  - The daily snapshot is recorded by the cron from 2026-12-10, never back-filled.
 
 ## 2. Shrinkage calculation rules and KPI definitions
 
@@ -96,13 +100,14 @@ report the difference, and don't fix it silently.
 
 | Path | Purpose |
 |------|---------|
-| `dashboard/index.html` | Real-data dashboard v2 (open this) |
-| `dashboard/engine-v2.js` | v2 calculation engine. The demo uses it too |
-| `dashboard/config.js` | REAL Odoo mapping. Every Odoo value stays **NOT SET** until H1 |
-| `dashboard/test-profile.js` | TEST-ONLY mapping for `sample_data/`. Never use it for real data |
-| `dashboard/app.js`, `styles.css`, `xlsx-reader.js` | Screens and tables, styling, built-in XLSX/CSV reader |
-| `presentation/index.html` | 13-slide management deck (DEMO DATA) |
-| `presentation/dashboard.html`, `demo-dashboard.js`, `demo-data.js` | Demo dashboard and its fixed synthetic dataset |
+| `index.html` | Live dashboard (open this; hosted on Vercel) |
+| `assets/live-dashboard.js`, `live-data.js`, `live-config.js` | Screens, the feed loader, and the live mapping (MDC / ADJ; RTV / Pull Back NOT SET until Q8) |
+| `assets/charts.js`, `theme.css`, `dashboard.css`, `live.css` | Charts and styling |
+| `api/data.js` | Vercel Function: read-only Odoo feed of MDC ⇄ ADJ moves, unit cost and snapshots |
+| `api/snapshot.js` | Daily cron: MDC stock value → private Vercel Blob (L5) |
+| `api/_lib/` | Odoo client (read methods only), scope ids, snapshot store |
+| `engine/engine-v2.js` | v2 calculation engine (unchanged) |
+| `engine/config.js` | Former file-upload mapping, still **NOT SET**. Kept for the tests |
 | `docs/01-shrinkage-process.md` | Process description |
 | `docs/02-code-master-proposal.md` | **Decisions log (§6): the source of truth** |
 | `docs/03-code-master-draft.md` | Superseded v1 draft codes, kept for history |
@@ -112,7 +117,7 @@ report the difference, and don't fix it silently.
 | `tools/` | PowerShell generators for samples and templates (`xlsx-writer.ps1` is shared) |
 | `tests/engine-v2.test.html` | Automated engine checks (48), run from `file://` |
 | `MIGRATION-CHANGELOG.md` | Record of every logic, mapping or template change, with its date |
-| `archive/` | Frozen copies: `v1-detailed-codes/`, `v2-english-only/`, `claude-md/` |
+| `archive/` | Frozen copies: `v1-detailed-codes/`, `v2-english-only/`, `claude-md/`, `v2-demo-and-upload-2026-12-10/` |
 
 ## 5. Approved decisions and pending items
 
@@ -155,15 +160,15 @@ never reopen an approved item as Pending.
 1. Confirm the change is approved and identify the decision it relies on.
 2. Archive the files it touches: copy them into `archive/<version-or-topic>/`. Archived copies are frozen,
    so never edit them.
-3. Record the demo baseline figures to compare against. Current baseline: Sep 2026 Gross Loss EGP 146,205,
-   Gross Gain EGP 39,510, Rate 0.222%.
+3. Record the baseline figures to compare against. Current live baseline: compare with the figures shown before the change. (The old demo baseline was Sep 2026 Gross Loss EGP 146,205,
+   Gross Gain EGP 39,510, Rate 0.222%, now archived.)
 
 **After a change:**
 1. Run `tests/engine-v2.test.html` in Edge or Chrome from `file://`: all checks must pass (currently 48 / 48).
 2. Check that reconciliation passes in every weekly and monthly period, and that the weekly sums equal
    the monthly sums.
 3. Check that figures outside the scope of the change are unchanged (compare with the baseline).
-4. Check that every page renders from `file://` with no errors and no NaN, and that the DEMO and PROPOSED
+4. Check that every page renders with no errors and no NaN (locally against a mock `api/data` feed, then on Vercel), and that the LIVE and PROPOSED
    labels are still present.
 5. Record the change in `MIGRATION-CHANGELOG.md` with the date, the decision it relies on, the files
    touched and what was verified.

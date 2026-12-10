@@ -3,39 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Warehouse Shrinkage Control System</title>
-  <link rel="stylesheet" href="presentation/theme.css">
-  <style>
-    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px; }
-    h1 { color: var(--brand); margin: 0 0 6px; font-size: 28px; }
-    .sub { color: var(--ink-2); margin: 0 0 28px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    a.card { display: block; background: var(--surface); border: 1px solid var(--hair); border-radius: 10px;
-             padding: 20px; text-decoration: none; color: var(--ink); }
-    a.card:hover { border-color: var(--brand-2); }
-    a.card b { display: block; color: var(--brand); font-size: 17px; margin-bottom: 6px; }
-    a.card span { color: var(--ink-2); font-size: 13.5px; }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; }
-    .chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
-    .chip.prop { background: #fff3d6; color: var(--warning-ink); }
-    .chip.demo { background: #fde7e6; color: var(--demo); }
-    footer { margin-top: 32px; color: var(--muted); font-size: 12.5px; }
-  </style>
+  <title>Warehouse Shrinkage Dashboard – Live (MDC · Odoo)</title>
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/dashboard.css">
+  <link rel="stylesheet" href="assets/live.css">
 </head>
 <body>
-  <div class="wrap">
-    <h1>Warehouse Shrinkage Control System</h1>
-    <p class="sub">Warehouse only · Odoo XLSX inputs</p>
-    <div class="chips">
-      <span class="chip prop">Reference Code system PROPOSED – pending management approval</span>
-      <span class="chip demo">Presentation and demo dashboard: DEMO DATA – NOT ACTUAL COMPANY RESULTS</span>
+  <div class="live-ribbon" role="note">LIVE DATA · Odoo · Warehouse MDC · Reference Code system PROPOSED – pending management approval</div>
+
+  <header class="bar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">SC</div>
+      <div>
+        <div class="t1">Warehouse Shrinkage Control System</div>
+        <div class="t2">Shrinkage Dashboard · Live <span class="live-chip" id="srcchip">Loading…</span></div>
+      </div>
     </div>
-    <div class="grid">
-      <a class="card" href="presentation/index.html"><b>Management presentation</b><span>13-slide deck · DEMO DATA</span></a>
-      <a class="card" href="presentation/dashboard.html"><b>Demo dashboard</b><span>Presentation mode · DEMO DATA</span></a>
-      <a class="card" href="dashboard/index.html"><b>Real-data dashboard</b><span>Load your Odoo exports · files are read in the browser, nothing is uploaded</span></a>
+    <div class="modes">
+      <button class="btn ghost" id="refresh" title="Read Odoo again now">↻ Refresh data</button>
     </div>
-    <footer>Demo data and real data never mix. Changes are recorded in MIGRATION-CHANGELOG.md.</footer>
-  </div>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <div class="seg" role="group" aria-label="Report period type">
+      <button data-ptype="weekly" class="on">Weekly <small>Sat–Fri</small></button>
+      <button data-ptype="monthly">Monthly</button>
+    </div>
+    <div class="periodpick">
+      <button class="iconbtn" id="prev" title="Previous period" aria-label="Previous period">‹</button>
+      <select id="period" aria-label="Period"></select>
+      <button class="iconbtn" id="next" title="Next period" aria-label="Next period">›</button>
+    </div>
+    <div id="pstatus"></div>
+    <div class="spacer"></div>
+    <div class="scope">Scope: Warehouse MDC only · Currency: EGP</div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Dashboard sections"></nav>
+  <main id="view"><div class="loading" id="loading">Loading live data from Odoo…</div></main>
+
+  <footer class="foot">
+    Live from Odoo (read-only) · calculated with the rules engine v2 (engine/engine-v2.js): Loss/Gain from the Odoo Source → Destination (MDC → Inventory adjustment = Loss, Inventory adjustment → MDC = Gain) ·
+    Net Adjustment Cost = Gross Loss Cost − Gross Gain Value · Shrinkage Rate = Net Adjustment Cost ÷ Average Stock Value × 100 · RTV and Pull Back excluded · no target line (pending decision).
+  </footer>
+
+  <script src="engine/engine-v2.js"></script>
+  <script src="assets/live-config.js"></script>
+  <script src="assets/live-data.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/live-dashboard.js"></script>
 </body>
 </html>

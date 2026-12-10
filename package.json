@@ -1,0 +1,10 @@
+{
+  "name": "shrinkage-dashboard-live",
+  "private": true,
+  "type": "module",
+  "description": "Live warehouse shrinkage dashboard (MDC). Static page + read-only Vercel Functions for Odoo.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}

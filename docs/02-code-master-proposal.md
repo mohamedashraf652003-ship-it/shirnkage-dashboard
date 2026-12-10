@@ -194,7 +194,7 @@ Rules:
 | R3 | The Operation Reference is a column added to the adjustment data and assigned by the user for each adjustment before import. It is not assumed to exist in Odoo, and it is never guessed or auto-assigned | ✅ Owner-approved – ⏳ Pending Management Approval (M1) |
 | R4 (1A) | A direction-valid, quantity-valid adjustment with a missing or invalid reference **counts in the KPIs**. It is shown separately as "No valid reference" and flagged as Unclassified for correction. Reference Master problems never remove such lines from the KPIs | ✅ Owner-approved – ⏳ Pending Management Approval (M1) |
 | R5 (2A) | Reference Master fields: Reference Code, Description, Status (Active/Inactive). No Adjustment Type, sequence or Loss/Gain field. The dashboard validates that all 7 codes exist exactly once (§0b) | ✅ Owner-approved – ⏳ Pending Management Approval (M1) |
-| R6 (3A) | Warehouse and ADJ locations are recognised by configurable text patterns, which stay **placeholders / unconfirmed** until real Odoo exports are validated (H1). Odoo column names or location patterns are never invented | ✅ Owner-approved – ⏳ Pending Management Approval (M1) |
+| R6 (3A) | Warehouse and ADJ locations are recognised by configurable text patterns, which stay **placeholders / unconfirmed** until real Odoo exports are validated (H1). Odoo column names or location patterns are never invented | ✅ Owner-approved – ⏳ Pending Management Approval (M1) · ✏ Locations confirmed by L2 / L3 (2026-12-10) |
 | R7 (4A) | RTV and Pull Back are identified from a configurable Odoo column and its values. If the real exports show they are separate files, separate exports are used instead. Values are matched exactly after trimming leading and trailing spaces only (audit item 5, 29 Nov 2026) | ✅ Owner-approved – ⏳ Pending Management Approval (M1) |
 | R8 (5A) | Inactive Reference Codes stay valid for historical adjustments and still count in the KPIs. Their use is flagged in Data Quality | ✅ Owner-approved – ⏳ Pending Management Approval (M1) |
 | R9 (6B) | A negative, zero or missing quantity → Unclassified (Invalid Quantity), excluded from the KPIs until reviewed. A Missing Cost line stays in line counts but is never in any cost KPI | ✅ Owner-approved – ⏳ Pending Management Approval (M1) |
@@ -225,7 +225,7 @@ Entries marked ⛔ or ✏ were changed on 2026-11-29 by the Reference Code decis
 | W3b | Monthly Average Stock Value: daily snapshots inside that specific calendar month | ✅ Approved |
 | W3c | Data completeness: never invent or estimate missing daily values; flag missing snapshots and incomplete periods; show the number of snapshots used | ✅ Approved |
 | I | Cost basis: Adjustment Cost = Adjustment Qty × Unit Cost at the time of the move. Historical unit cost is kept; later cost updates never recalculate history; a missing cost is flagged "Missing Cost"; no automatic standard/average cost substitution; Gross Loss Cost and Gross Gain Value stay separately reportable | ✅ Approved |
-| H | Data source: Odoo, exported as XLSX | ✅ Approved |
+| H | Data source: Odoo, exported as XLSX | ✅ Approved · ✏ Amended by L1 (2026-12-10): read live from Odoo instead of XLSX exports |
 | Q7 | Code authoring: Claude drafts candidate codes and the owner reviews them. Drafts are in `03-code-master-draft.md` and only enter the Code Master after owner approval | ⛔ Superseded by R1 (2026-11-29). The draft file is kept, marked superseded |
 | W4 | Weekly and monthly breakdowns: Operation Group, Shrinkage Code, Responsible Department, Loss vs Gain, Product / SKU, Product Category. Views: Top 10 Loss Products and Top 10 Loss Codes (by Gross Loss Cost), Uncoded Adjustments. Gross Loss, Gross Gain and Net kept as separate measures; RTV / Pull Back never mixed in; missing fields flagged, never invented | ✏ Amended by R11 (breakdowns and views). Separate measures, RTV / Pull Back exclusion and "flag, never invent" are unchanged |
 
@@ -233,11 +233,23 @@ Entries marked ⛔ or ✏ were changed on 2026-11-29 by the Reference Code decis
 
 | # | Choice | Status |
 |---|--------|--------|
-| T1 | Dashboard technology: a single offline HTML dashboard (no install, files read locally) | ✅ Owner-approved |
+| T1 | Dashboard technology: a single offline HTML dashboard (no install, files read locally) | ✅ Owner-approved · ✏ Amended by L1 (2026-12-10): the dashboard is now a hosted page fed live from Odoo; still plain HTML/JS, no third-party browser libraries |
 | T2 | Uncoded lines excluded from Gross Loss / Gain / Net and the Rate (v1 MVP) | ⛔ Superseded by R4 |
 | T3 | Missing snapshots: a snapshot is expected every calendar day, unless the weekdays without one are listed in configuration (that list stays empty until S1 is decided) | ✅ Owner-approved |
 | T4 | RTV / Pull Back recognised by a configurable column and values (v1 MVP) | ✅ Owner-approved. Kept as R7 |
-| T5 | Management presentation and demo dashboard use clearly labelled DEMO DATA, kept separate from real data | ✅ Owner-approved |
+| T5 | Management presentation and demo dashboard use clearly labelled DEMO DATA, kept separate from real data | ✅ Owner-approved · ✏ Amended 2026-12-10 (owner request): the presentation, the demo data and the upload dashboard were removed (archived in `archive/v2-demo-and-upload-2026-12-10/`). Only real data is shown, so demo and real data still never mix |
+
+### Approved 2026-12-10: Live Odoo dashboard (owner decisions)
+
+| # | Decision | Status |
+|---|----------|--------|
+| L1 | Remove the presentation and the upload (real-time file) dashboard. The demo dashboard becomes the live dashboard, reading Odoo (database `ninoskids18`) **read-only** through a Vercel Function that holds an Odoo API key in Vercel environment variables. The browser never sees the key. Engine `engine-v2.js` and every KPI and classification rule are unchanged | ✅ Owner-approved |
+| L2 | Warehouse = Odoo warehouse **MDC** only (id 30): every internal location of that warehouse | ✅ Owner-approved |
+| L3 | ADJ = the Odoo location **"Virtual Locations/Inventory adjustment"** only (id 14). MDC → ADJ = Loss, ADJ → MDC = Gain (R2 unchanged) | ✅ Owner-approved |
+| L4 | Odoo holds no 7-code Operation Reference (its reasons are free text). Until it is decided, every line is reported under **"No valid reference"**; nothing is guessed or auto-assigned (R3, R4) | ✅ Owner-approved |
+| L5 | Daily MDC stock-value snapshot recorded every evening from 2026-12-10 on (Vercel Cron → private Vercel Blob store). Earlier days are never back-filled or estimated (W3c); periods before enough snapshots exist show as incomplete | ✅ Owner-approved |
+
+Data used from Odoo (read on 2026-12-10, answers part of H1): `stock.move` (state done; date, reference, product, quantity, source, destination); unit cost at the time of the move = |Σ value| ÷ |Σ quantity| of the move's `stock.valuation.layer` records (decision I; no layer → Missing Cost); `product.product` (internal reference = SKU, name, category); snapshot value = Σ `stock.quant.value` of MDC internal locations.
 
 ### Pending
 
@@ -245,8 +257,8 @@ Entries marked ⛔ or ✏ were changed on 2026-11-29 by the Reference Code decis
 |---|----------|--------|
 | M1 | **Management approval** of the 7 Reference Code system, automatic Loss / Gain from locations, and the Operation Reference mandate (R1–R3) | ⏳ Pending |
 | Q7a | Owner review of the draft codes in `03-code-master-draft.md` (approve / edit / reject each code) | ⛔ Closed, superseded by R1 (2026-11-29): no longer needed |
-| Q8 | Non-Shrinkage Categories list: which fields does it need, and should RTV / Pull Back have short IDs? **Also needed:** the Odoo column and values that identify RTV and Pull Back, or confirmation that they are separate exports (R7) | ⏳ Pending |
-| H1 | Exact Odoo export files and columns: the adjustment/move history and the daily stock valuation snapshots (a sample XLSX of each is needed). **Also needed:** the Source and Destination location columns, the exact location names for Warehouse and ADJ (R6), and where the unit cost at the time of the move comes from | ⏳ Pending |
+| Q8 | Non-Shrinkage Categories list: which fields does it need, and should RTV / Pull Back have short IDs? **Also needed:** the Odoo column and values that identify RTV and Pull Back, or confirmation that they are separate exports (R7). *2026-12-10:* in Odoo, RTV and Pull Back moves are transfers that do not pass through the ADJ location, so the live dashboard shows them as NOT SET until this is answered | ⏳ Pending |
+| H1 | ✏ Partly answered by L1–L3 (2026-12-10): live Odoo models and MDC / ADJ locations are set; the original text follows. Exact Odoo export files and columns: the adjustment/move history and the daily stock valuation snapshots (a sample XLSX of each is needed). **Also needed:** the Source and Destination location columns, the exact location names for Warehouse and ADJ (R6), and where the unit cost at the time of the move comes from | ⏳ Pending |
 | G1 | Who maintains the Reference Master and approves status changes | ⏳ Pending |
 | S1 | Which weekdays, if any, have no daily stock snapshot | ⏳ Pending |
 | B | Is "(0,1)" in the notes a 0.1% target or threshold? | ⏳ Pending |

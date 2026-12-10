@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>engine-v2 automated checks</title>
+  <style>
+    body { font: 14px/1.4 "Segoe UI", system-ui, sans-serif; margin: 24px; color: #1d2330; }
+    h1 { font-size: 20px; } h2 { font-size: 15px; margin: 18px 0 6px; }
+    table { border-collapse: collapse; width: 100%; }
+    td { padding: 4px 8px; border-bottom: 1px solid #e2e5eb; vertical-align: top; }
+    td.d { color: #5d6677; font-size: 12px; }
+    tr.pass td:first-child, b.pass { color: #1f7a3f; font-weight: 700; }
+    tr.fail td, b.fail { color: #b3261e; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Automated checks – dashboard/engine-v2.js</h1>
+  <p>In-memory TEST data only. Nothing is loaded from or written to disk. <span id="summary"></span></p>
+  <div id="out"></div>
+  <script src="../dashboard/config.js"></script>
+  <script src="../dashboard/engine-v2.js"></script>
+  <script src="engine-v2.test.js"></script>
+</body>
+</html>
