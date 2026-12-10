@@ -1,0 +1,72 @@
+/* Shared corporate theme for the management deck and the demo dashboard. */
+:root {
+  color-scheme: light;
+  --page: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --grid: #e7e6e0;
+  --axis: #c3c2b7;
+  --hair: rgba(11, 11, 11, 0.1);
+  --brand: #10284a;          /* corporate navy (chrome only, never a data colour) */
+  --brand-2: #1d3f6e;
+  --accent: #2a78d6;
+  /* data roles (reference palette: diverging blue <-> red, categorical slots) */
+  --loss: #e34948;
+  --gain: #2a78d6;
+  --net: #0b0b0b;
+  --rtv: #6250d6;
+  --pullback: #1baf7a;
+  --seq: #2a78d6;
+  /* status (always with icon + label) */
+  --good: #0ca30c; --good-ink: #006300;
+  --warning: #fab219; --warning-ink: #8a5a00;
+  --critical: #d03b3b;
+  --demo: #b3261e;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-size: 14px; line-height: 1.45; }
+a { color: var(--accent); }
+
+/* ---------- DEMO label (permanent) ---------- */
+.demo-ribbon {
+  position: sticky; top: 0; z-index: 50; background: var(--demo); color: #fff; text-align: center;
+  font-weight: 700; letter-spacing: 0.06em; font-size: 12.5px; padding: 5px 12px;
+}
+.demo-chip { display: inline-block; background: #fdecea; color: var(--demo); border: 1px solid #f3b9b4; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.illus-chip { display: inline-block; background: #fff6e0; color: var(--warning-ink); border: 1px solid #f1d28a; font-weight: 600; font-size: 11px; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+
+/* ---------- viz ---------- */
+.viz { display: block; max-width: 100%; height: auto; font-family: inherit; }
+.viz .grid { stroke: var(--grid); stroke-width: 1; }
+.viz .axis { stroke: var(--axis); stroke-width: 1; }
+.viz .tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.viz .lbl { fill: var(--ink); font-size: 12px; }
+.viz .sublbl { fill: var(--muted); font-size: 10.5px; }
+.viz .val { fill: var(--ink-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.viz .hl { fill: #eef3fb; }
+.viz-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin: 0 0 6px; }
+.viz-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+.viz-tip {
+  position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: 0; transition: opacity 0.08s;
+  background: #fff; color: var(--ink); border: 1px solid var(--hair); border-radius: 8px; box-shadow: 0 6px 24px rgba(16, 40, 74, 0.16);
+  padding: 8px 10px; font-size: 12px; min-width: 160px; max-width: 320px;
+}
+.viz-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+.viz-tip div { margin-top: 2px; }
+.viz-tip .muted { color: var(--muted); }
+.cal { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 3px; }
+.cal-d { height: 30px; border-radius: 4px; font-size: 10.5px; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.cal-d.ok { background: #dcefdc; color: var(--good-ink); }
+.cal-d.miss { background: var(--critical); color: #fff; font-weight: 700; }
+.cal-d.out { background: transparent; color: var(--axis); }
+.empty { color: var(--muted); font-style: italic; margin: 8px 0; }
+
+/* ---------- status pills ---------- */
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pill.good { background: #e3f3e3; color: var(--good-ink); }
+.pill.warn { background: #fff3d6; color: var(--warning-ink); }
+.pill.bad { background: #fbe3e3; color: #9b1c1c; }
+.pill.info { background: #e8f0fc; color: #1c4f95; }

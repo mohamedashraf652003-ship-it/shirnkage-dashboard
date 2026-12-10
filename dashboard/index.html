@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse Shrinkage Dashboard – Real data (Reference Codes v2)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Warehouse Shrinkage Dashboard <span class="tag">Real data · v2</span> <span class="tag prop">Reference Codes: PROPOSED</span></h1>
+      <p class="sub">Warehouse only · Odoo XLSX inputs · all files stay on this computer (nothing is uploaded)</p>
+    </div>
+    <label class="profile">Mapping profile
+      <select id="profile">
+        <option value="real">Real data – dashboard/config.js</option>
+        <option value="test">TEST sample files – TEST-ONLY mapping</option>
+      </select>
+    </label>
+  </header>
+
+  <section class="loaders">
+    <label class="loader">
+      <span class="ltitle">1 · Adjustment / move history</span>
+      <span class="lhint">Odoo export (.xlsx) with the added "Operation Reference" column</span>
+      <input type="file" id="f-moves" accept=".xlsx,.csv">
+      <span class="lstatus" id="s-moves">Not loaded</span>
+    </label>
+    <label class="loader">
+      <span class="ltitle">2 · Daily stock valuation snapshots</span>
+      <span class="lhint">Odoo export (.xlsx)</span>
+      <input type="file" id="f-snapshots" accept=".xlsx,.csv">
+      <span class="lstatus" id="s-snapshots">Not loaded</span>
+    </label>
+    <label class="loader">
+      <span class="ltitle">3 · Reference Master</span>
+      <span class="lhint">docs/reference-master-template.csv (7 codes)</span>
+      <input type="file" id="f-referenceMaster" accept=".csv,.xlsx">
+      <span class="lstatus" id="s-referenceMaster">Not loaded</span>
+    </label>
+    <label class="loader ns" hidden>
+      <span class="ltitle">RTV export</span>
+      <span class="lhint">Only in separate-file mode</span>
+      <input type="file" id="f-ns-RTV" accept=".xlsx,.csv">
+      <span class="lstatus" id="s-ns-RTV">Not loaded</span>
+    </label>
+    <label class="loader ns" hidden>
+      <span class="ltitle">Pull Back export</span>
+      <span class="lhint">Only in separate-file mode</span>
+      <input type="file" id="f-ns-Pull Back" accept=".xlsx,.csv">
+      <span class="lstatus" id="s-ns-Pull Back">Not loaded</span>
+    </label>
+  </section>
+
+  <div id="banners"></div>
+
+  <section class="controls" id="controls">
+    <div class="seg" role="tablist" aria-label="Period type">
+      <button data-ptype="weekly" class="on">Weekly (Sat–Fri)</button>
+      <button data-ptype="monthly">Monthly</button>
+    </div>
+    <label>Period <select id="period"></select></label>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+
+  <footer class="foot">
+    Loss / Gain is decided only by the Odoo Source → Destination direction (Warehouse → ADJ = Loss, ADJ → Warehouse = Gain).
+    Operation Reference is used for grouping only. KPI formulas unchanged. No target line (pending).
+    Mapping: dashboard/config.js · Changes: MIGRATION-CHANGELOG.md
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="test-profile.js"></script>
+  <script src="xlsx-reader.js"></script>
+  <script src="engine-v2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse Shrinkage Control System – Management Presentation</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="stage-wrap"><div class="stage" id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide title" data-title="Title">
+  <div class="kicker">Management approval · Warehouse</div>
+  <h1>Warehouse Shrinkage Control System</h1>
+  <p class="lead">7 Reference Codes for every warehouse adjustment,<br>automatic Loss / Gain from Odoo, and a dashboard to monitor shrinkage.</p>
+  <div class="title-chips"><span>Scope: Warehouse only</span><span>Source: Odoo</span><span>Daily · Weekly (Sat–Fri) · Monthly</span><span>Currency: EGP</span></div>
+  <p style="margin-top:30px;display:flex;gap:10px;flex-wrap:wrap">
+    <span class="prop-chip big">PROPOSED – pending management approval</span>
+    <span class="demo-chip" style="font-size:12.5px">Figures and examples are DEMO DATA – NOT ACTUAL COMPANY RESULTS</span></p>
+  <footer><span>Stock Control · Warehouse</span><span class="pg"></span></footer>
+</section>
+
+<!-- 2 OVERVIEW -->
+<section class="slide" data-title="1 · Project overview">
+  <div class="kicker">1 · Project overview</div>
+  <h1>Why a Warehouse Shrinkage Control System?</h1>
+  <p class="lead">Inventory adjustments tell us <b>how much</b> stock changed. To control shrinkage we also need to know <b>which operation</b> caused it, measured the same way every week and month.</p>
+  <div class="body cols c3">
+    <div class="box"><div class="num">1</div><h3>Why we need it</h3><ul>
+      <li>Stock losses directly reduce margin and inventory accuracy.</li>
+      <li>Losses and gains must be measured with one agreed method.</li>
+      <li>Management needs a regular, comparable view of warehouse shrinkage.</li></ul></div>
+    <div class="box"><div class="num">2</div><h3>Typical challenges without a standard <span class="prop-chip">proposed rationale</span></h3><ul>
+      <li>An adjustment records a quantity, not the operation responsible.</li>
+      <li>The same situation can be recorded in different ways, so results cannot be compared.</li>
+      <li>Losses and gains can net off and hide problems.</li>
+      <li>Investigation starts late, without a clear starting point.</li></ul></div>
+    <div class="box navy"><div class="num" style="background:#fff">3</div><h2>Project objectives</h2><ul>
+      <li>Give every adjustment one of <b>7 Reference Codes</b>.</li>
+      <li>Let <b>Odoo locations</b> decide Loss or Gain automatically.</li>
+      <li>Report Gross Loss, Gross Gain and Net separately.</li>
+      <li>Track the <b>Shrinkage Rate</b> against Average Stock Value.</li>
+      <li>Report daily, weekly (Sat–Fri) and monthly.</li></ul></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation</span><span class="pg"></span></footer>
+</section>
+
+<!-- 3 WHY REFERENCE CODES -->
+<section class="slide" data-title="2 · Why reference codes">
+  <div class="kicker">2 · Why every adjustment needs a reference</div>
+  <h1>From a quantity discrepancy to an operational cause</h1>
+  <p class="lead">Odoo already knows the direction of every adjustment. What it does not know is <b>which warehouse operation</b> was responsible. One short Reference Code adds that.</p>
+  <div class="body">
+    <div class="compare">
+      <div class="rec before"><div class="rl">Odoo adjustment only</div>
+        <table>
+          <tr><td>Reference</td><td>WH/ADJ/2026/00412</td></tr>
+          <tr><td>SKU</td><td>KW-FTW-1592 · Kids Sports Shoes</td></tr>
+          <tr><td>Quantity</td><td>6 units</td></tr>
+          <tr><td>From → To</td><td>Warehouse → ADJ</td></tr>
+          <tr><td>Which operation?</td><td class="unknown">Unknown</td></tr>
+          <tr><td>Can it be trended by operation?</td><td class="unknown">No</td></tr>
+        </table></div>
+      <div class="arrow">➜</div>
+      <div class="rec after"><div class="rl">With a Reference Code <span class="demo-chip">DEMO EXAMPLE</span></div>
+        <table>
+          <tr><td>Loss / Gain</td><td class="t-loss">Loss <span style="color:var(--muted);font-weight:400">(automatic: Warehouse → ADJ)</span></td></tr>
+          <tr><td>Operation Reference</td><td><span class="code">PCK</span> Picking <span style="color:var(--muted)">(assigned by the user)</span></td></tr>
+          <tr><td>Adjustment Cost</td><td>6 × EGP 450.00 = <b>EGP 2,700.00</b></td></tr>
+          <tr><td>Reported in</td><td>Gross Loss · Loss by Reference Code (PCK) · Top 10 Loss Products</td></tr>
+          <tr><td>Can it be trended by operation?</td><td><b>Yes</b>, every week and month</td></tr>
+        </table></div>
+    </div>
+    <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">Illustrative example. The Reference Code system is <b>proposed</b> and pending management approval.</p>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="demo-chip">DEMO EXAMPLE</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 4 THE 7 REFERENCE CODES -->
+<section class="slide" data-title="3 · The 7 Reference Codes">
+  <div class="kicker">3 · The 7 Reference Codes <span class="prop-chip">PROPOSED</span></div>
+  <h1>One code per warehouse operation</h1>
+  <p class="lead">Each adjustment gets the code of the operational process responsible for it. There are no separate Loss and Gain codes: Odoo decides that.</p>
+  <p style="margin:-10px 0 10px;font-size:12.5px;color:var(--muted)">Operation scopes below are neutral descriptions (proposed, pending approval). They are not usage rules.</p>
+  <div class="body groups">
+    <div class="grp"><div class="px">VEN</div><div class="gn">Vendors</div><p>Supplier deliveries.</p></div>
+    <div class="grp"><div class="px">RCV</div><div class="gn">Receiving</div><p>Unloading, checking and booking receipts.</p></div>
+    <div class="grp"><div class="px">PUT</div><div class="gn">Putaway</div><p>Moving stock to, and placing it in, storage locations.</p></div>
+    <div class="grp"><div class="px">PCK</div><div class="gn">Picking</div><p>Picking, packing and shipping orders.</p></div>
+    <div class="grp"><div class="px">CYC</div><div class="gn">Cycle Count</div><p>Routine cycle counts of locations.</p></div>
+    <div class="grp"><div class="px">RET</div><div class="gn">Returns</div><p>Returned stock coming back into the warehouse.</p></div>
+    <div class="grp"><div class="px">INV</div><div class="gn">Inventory</div><p>Full physical inventory, write-offs and data corrections.</p></div>
+  </div>
+  <div class="cols c2" style="margin-top:18px">
+    <div class="box"><h3>Why only 7? <span class="prop-chip">proposed rationale</span></h3><p>Simple to learn and to assign at the point of work. Every code maps to one operation, so results can be compared across weeks and months. Loss and Gain are not split into separate codes because Odoo already knows the direction.</p></div>
+    <div class="box"><h3>Not shrinkage</h3><p><b>RTV</b> (Return to Vendor) and <b>Pull Back</b> are not Reference Codes. They are identified from Odoo data first, reported separately, and excluded from the Shrinkage Rate.</p></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="prop-chip">PROPOSED</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 5 ODOO DIRECTION -->
+<section class="slide" data-title="4 · How Odoo decides Loss / Gain">
+  <div class="kicker">4 · How Odoo determines Loss and Gain <span class="prop-chip">PROPOSED</span></div>
+  <h1>Loss and Gain come automatically from the locations</h1>
+  <p class="lead">Every Odoo adjustment moves stock between a <b>Warehouse</b> location and the <b>ADJ</b> (inventory adjustment) location. The direction decides the type. Nobody enters Loss or Gain by hand.</p>
+  <div class="body">
+    <div class="dir">
+      <div class="dir-row loss"><div class="loc">Warehouse location</div><div class="arr">───────▶</div><div class="loc adj">ADJ</div><div class="res"><b>LOSS</b><span>stock left the warehouse</span></div></div>
+      <div class="dir-row gain"><div class="loc adj">ADJ</div><div class="arr">───────▶</div><div class="loc">Warehouse location</div><div class="res"><b>GAIN</b><span>stock came into the warehouse</span></div></div>
+      <div class="dir-row unk"><div class="loc">Any other combination</div><div class="arr">───────▶</div><div class="loc">e.g. Warehouse → Warehouse</div><div class="res"><b>UNCLASSIFIED</b><span>flagged, never guessed, excluded from KPIs</span></div></div>
+    </div>
+    <div class="cols c3" style="margin-top:20px">
+      <div class="box"><h3>Never decides Loss / Gain</h3><p>The Operation Reference (it only groups), the quantity sign, or colour coding.</p></div>
+      <div class="box"><h3>Checked first</h3><p>RTV and Pull Back are recognised before any shrinkage classification, so they never enter the Shrinkage Rate.</p></div>
+      <div class="box"><h3>Still to confirm</h3><p>The exact Odoo location names for "Warehouse" and "ADJ" are confirmed from real exports before go-live.</p></div>
+    </div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="prop-chip">PROPOSED</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 6 ASSIGN THE REFERENCE -->
+<section class="slide" data-title="5 · How users assign the reference">
+  <div class="kicker">5 · How users assign the operational reference <span class="prop-chip">PROPOSED</span></div>
+  <h1>Export, assign one code per line, import</h1>
+  <div class="body">
+    <div class="steps" style="grid-template-columns:repeat(5,1fr)">
+      <div><b>1 · Export</b>Export the adjustment history from Odoo (XLSX)</div>
+      <div><b>2 · Paste</b>Paste it into the import template, unchanged</div>
+      <div><b>3 · Assign</b>Choose one of the 7 codes per line from a dropdown</div>
+      <div><b>4 · Import</b>Load the file into the dashboard</div>
+      <div><b>5 · Validate</b>The dashboard checks every value and flags problems</div>
+    </div>
+    <div class="cols c3" style="margin-top:22px">
+      <div class="box navy"><h2>Rules for users</h2><ul>
+        <li>Assign the code of the operational process <b>responsible</b> for the adjustment. <span style="opacity:.75">(R3)</span></li>
+        <li><b>Never guess.</b> If unknown, leave it blank; it is flagged for follow-up. <span style="opacity:.75">(R3, R4)</span></li>
+        <li>Do not change Odoo quantities, costs or locations. <span style="opacity:.75">(owner rule: do not modify historical adjustment records)</span></li></ul></div>
+      <div class="box"><h3>What the dashboard checks</h3><ul>
+        <li>Only VEN, RCV, PUT, PCK, CYC, RET, INV are valid.</li>
+        <li>Pasted and typed values are checked again; the dropdown is a convenience only.</li>
+        <li>Nothing is corrected or assigned automatically.</li></ul></div>
+      <div class="box"><h3>If a reference is missing or invalid</h3><ul>
+        <li>Loss / Gain still comes from Odoo, so the line <b>still counts</b> in the KPIs.</li>
+        <li>It appears under "No valid reference" and in Unclassified Adjustments for correction.</li></ul></div>
+    </div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="prop-chip">PROPOSED</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 7 EXAMPLES -->
+<section class="slide" data-title="6 · Operational examples">
+  <div class="kicker">6 · Operational examples by Reference Code</div>
+  <h1>When to assign each code</h1>
+  <p class="lead" style="margin-bottom:12px"><span class="illus-chip">ILLUSTRATIVE SCENARIOS · DEMO · not approved company policy</span> <span class="prop-chip">PROPOSED</span></p>
+  <div class="gtabs" id="gtabs"></div>
+  <div class="body" id="gex" style="overflow:auto"></div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="demo-chip">DEMO / ILLUSTRATIVE</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 8 GOVERNANCE -->
+<section class="slide" data-title="7 · Reference Master governance">
+  <div class="kicker">7 · Reference Master governance <span class="prop-chip">PROPOSED</span></div>
+  <h1>A simple, controlled Reference Master</h1>
+  <div class="body cols c2" style="grid-template-columns:1fr 1.1fr; align-items:start">
+    <div>
+      <h2>Three fields</h2>
+      <table class="fields"><tbody>
+        <tr><td>1</td><td>Reference Code</td><td>One of VEN, RCV, PUT, PCK, CYC, RET, INV. Unique.</td></tr>
+        <tr><td>2</td><td>Description</td><td>The operation name shown in reports</td></tr>
+        <tr><td>3</td><td>Status</td><td><b>Active</b> or <b>Inactive</b></td></tr>
+      </tbody></table>
+      <div class="box" style="margin-top:16px"><h3>Not in the master</h3><p>No Adjustment Type, no Loss/Gain split and no sequence numbers. The direction comes from Odoo.</p></div>
+    </div>
+    <div><h2>Rules</h2><ol class="rules">
+      <li><b>Never delete</b> a code. Retire it with Status = Inactive.</li>
+      <li><b>Never rename or reuse</b> a code.</li>
+      <li><b>Inactive codes stay valid for history</b>: past adjustments keep their code and still count. Their use is flagged.</li>
+      <li><b>Exactly 7 codes, each exactly once.</b> The dashboard validates the file. A missing, duplicated or invalid code raises a clear Master Validation error.</li>
+      <li><b>A master problem never removes adjustments from the KPIs.</b> Affected lines move to "No valid reference" until fixed.</li>
+      <li><b>Adding an 8th code</b> requires a new decision.</li></ol></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="prop-chip">PROPOSED</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 9 CALCULATION -->
+<section class="slide" data-title="8 · Shrinkage calculation">
+  <div class="kicker">8 · Shrinkage calculation</div>
+  <h1>How the Shrinkage Rate is calculated</h1>
+  <div class="flow"><div><b>Odoo export</b>+ Operation Reference</div><i>›</i><div><b>RTV / Pull Back</b>separated first</div><i>›</i><div><b>Direction</b>Warehouse → ADJ = Loss<br>ADJ → Warehouse = Gain</div><i>›</i><div><b>Cost each line</b>Qty × unit cost at time of move</div><i>›</i><div><b>Gross Loss / Gain</b>kept separate</div><i>›</i><div><b>Shrinkage Rate</b>vs Average Stock Value</div></div>
+  <div class="body cols c2" style="grid-template-columns:1.1fr 1fr; align-items:start">
+    <div>
+      <div class="formula light"><div class="fl">Gross Loss Cost · Gross Gain Value</div>Total cost of <b>Loss</b> adjustments · total cost of <b>Gain</b> adjustments</div>
+      <div class="formula"><div class="fl">Net Adjustment Cost</div><b>Gross Loss Cost − Gross Gain Value</b></div>
+      <div class="formula light"><div class="fl">Average Stock Value</div>Σ available daily stock snapshots in the period ÷ number of snapshots</div>
+      <div class="formula"><div class="fl">Shrinkage Rate (%)</div><b>Net Adjustment Cost ÷ Average Stock Value × 100</b></div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin:4px 0 0">A missing unit cost is flagged "Missing Cost" and never replaced. Missing snapshots are flagged and the period is marked incomplete. Excluded: RTV, Pull Back, unrecognised direction, and invalid quantity (zero or negative).</p>
+    </div>
+    <div class="box"><h3>Worked example: <span id="we-period"></span> <span class="demo-chip">DEMO DATA</span></h3>
+      <table class="worked" id="worked"></table>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px">Calculated live from the demo dataset with the same rules as the dashboard.</p></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="demo-chip">DEMO DATA</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 10 DASHBOARD -->
+<section class="slide" data-title="9 · Analysis by reference">
+  <div class="kicker">9 · How the dashboard analyses adjustments by reference</div>
+  <h1>What management will see</h1>
+  <div class="body cols c2" style="grid-template-columns:0.82fr 1.18fr; min-height:0">
+    <div><ul class="vlist">
+      <li><b>Executive KPIs</b>: Gross Loss, Gross Gain, Net, Average Stock Value, Shrinkage Rate</li>
+      <li><b>Loss by Reference Code</b> and <b>Gain by Reference Code</b>, reconciled to the totals</li>
+      <li><b>Daily follow-up</b>, <b>weekly</b> (Saturday–Friday) and <b>monthly</b> reports</li>
+      <li><b>Products &amp; Categories</b> and <b>Top 10 Loss Products</b></li>
+      <li><b>Unclassified Adjustments</b>: excluded lines and references to correct</li>
+      <li>Separate <b>RTV</b> and <b>Pull Back</b> reports</li>
+      <li><b>Data Quality</b>: snapshots, Missing Cost, references to correct, location check</li></ul>
+      <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="cta" href="dashboard.html" target="_blank">Open the live demo dashboard ↗</a></p>
+      <p style="font-size:12px;color:var(--muted)">Live preview on the right. It runs on the DEMO dataset and can be clicked and filtered.</p></div>
+    <div class="preview"><iframe src="dashboard.html" title="Demo dashboard preview" loading="lazy"></iframe></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="demo-chip">DEMO DATA</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 11 BENEFITS -->
+<section class="slide" data-title="10 · Expected benefits">
+  <div class="kicker">10 · Expected business benefits</div>
+  <h1>What the organisation gains</h1>
+  <div class="body cols c5" style="margin-top:12px">
+    <div class="ben"><div class="ic">📦</div><h3>Better inventory control</h3><p>One standard method for every adjustment, with losses and gains measured separately.</p><div class="by">Enabled by: automatic Loss / Gain from Odoo</div></div>
+    <div class="ben"><div class="ic">🔎</div><h3>Clear loss causes</h3><p>Every adjustment is linked to the warehouse operation responsible.</p><div class="by">Enabled by: Loss and Gain by Reference Code</div></div>
+    <div class="ben"><div class="ic">👥</div><h3>Accountability</h3><p>Each operation sees its own losses and gains, week by week.</p><div class="by">Enabled by: Reference Code breakdown</div></div>
+    <div class="ben"><div class="ic">📊</div><h3>Management visibility</h3><p>Shrinkage Rate, Top 10 Loss Products and trends every week and month.</p><div class="by">Enabled by: weekly and monthly reports</div></div>
+    <div class="ben"><div class="ic">⚡</div><h3>Faster action</h3><p>Missing references, unrecognised moves and data gaps are flagged immediately.</p><div class="by">Enabled by: Daily follow-up, Unclassified and Data Quality views</div></div>
+  </div>
+  <div class="box navy" style="margin-top:22px"><p style="font-size:16px">Outcome: a <b style="color:#fff">simple, repeatable and auditable</b> view of warehouse shrinkage that the operation, Stock Control and management all read the same way.</p></div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation</span><span class="pg"></span></footer>
+</section>
+
+<!-- 12 APPROVALS -->
+<section class="slide" data-title="11 · Management approval required">
+  <div class="kicker">11 · Management approval required</div>
+  <h1>Decisions needed to move to implementation</h1>
+  <div class="body" style="overflow:auto">
+    <table class="appr"><thead><tr><th>#</th><th>Decision / approval</th><th>What is needed</th></tr></thead><tbody>
+      <tr><td>1</td><td><b>Approve the 7 Reference Code system</b></td><td>VEN, RCV, PUT, PCK, CYC, RET, INV as the only operational references (currently <b>proposed</b>).</td></tr>
+      <tr><td>2</td><td><b>Approve automatic Loss / Gain from Odoo locations</b></td><td>Warehouse → ADJ = Loss, ADJ → Warehouse = Gain. Anything else is Unclassified.</td></tr>
+      <tr><td>3</td><td><b>Mandate an Operation Reference on every adjustment</b></td><td>Users assign one code per line before import. Missing references are reported for correction.</td></tr>
+      <tr><td>4</td><td><b>Endorse the KPI definitions and reporting</b></td><td>Gross Loss, Gross Gain, Net, Average Stock Value, Shrinkage Rate; daily, weekly (Sat–Fri) and monthly; warehouse only.</td></tr>
+      <tr><td>5</td><td><b>Authorise Odoo data access</b></td><td>Sample exports to confirm the columns and the exact Warehouse and ADJ location names.</td></tr>
+      <tr><td>6</td><td><b>Confirm how RTV and Pull Back are identified</b></td><td>The Odoo field and values for each, or separate exports.</td></tr>
+      <tr><td>7</td><td><b>Confirm Reference Master ownership</b></td><td>Who maintains the master and approves any status change.</td></tr>
+      <tr><td>8</td><td><b>Decide a Shrinkage Rate target or threshold</b></td><td>Not yet defined. No target line is shown until it is decided.</td></tr>
+      <tr><td>9</td><td><b>Confirm the daily stock snapshot schedule</b></td><td>Which days a stock valuation snapshot is taken.</td></tr>
+    </tbody></table>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation</span><span class="pg"></span></footer>
+</section>
+
+<!-- 13 NEXT STEPS -->
+<section class="slide" data-title="Path to implementation">
+  <div class="kicker">Next steps</div>
+  <h1>Path from approval to live reporting</h1>
+  <p class="lead">Each step starts after the decisions on the previous slide. Real Odoo data is loaded only in the separate real-data mode, never mixed with the demo.</p>
+  <div class="body">
+    <div class="steps">
+      <div><b>1 · Approve</b>7 Reference Codes, automatic Loss / Gain, KPIs</div>
+      <div><b>2 · Odoo data</b>Sample exports received; columns and locations confirmed</div>
+      <div><b>3 · Template</b>Import template and Reference Master issued</div>
+      <div><b>4 · Pilot</b>Dashboard run on real data; results validated</div>
+      <div><b>5 · Train</b>Teams trained on when to use each code</div>
+      <div><b>6 · Report</b>Daily follow-up, weekly and monthly reporting</div>
+    </div>
+    <div style="margin-top:46px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <a class="cta" href="dashboard.html" target="_blank">Open the demo dashboard ↗</a>
+      <a class="cta ghost" href="../dashboard/index.html" target="_blank">Real-data mode (Odoo upload) ↗</a>
+    </div>
+    <p style="margin-top:40px;font-size:24px;color:var(--brand);font-weight:700">Thank you. Questions and decisions.</p>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation</span><span class="pg"></span></footer>
+</section>
+
+</div></div>
+
+<div class="menu" id="menu"></div>
+<div class="nav" id="nav">
+  <button id="b-prev" title="Previous (←)">‹ Prev</button>
+  <span class="count" id="count"></span>
+  <button id="b-next" title="Next (→ / Space)">Next ›</button>
+  <button id="b-menu" title="Slide list (M)">☰ Slides</button>
+  <button id="b-full" title="Full screen (F)">⛶ Full screen</button>
+  <button onclick="window.open('dashboard.html','_blank')" title="Open demo dashboard (D)">📊 Dashboard</button>
+</div>
+
+<script src="../dashboard/engine-v2.js"></script>
+<script src="demo-data.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

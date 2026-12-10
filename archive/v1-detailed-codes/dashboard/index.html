@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse Shrinkage Dashboard (MVP)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Warehouse Shrinkage Dashboard <span class="tag">MVP</span></h1>
+      <p class="sub">Warehouse only · Odoo XLSX inputs · all files stay on this computer (nothing is uploaded)</p>
+    </div>
+  </header>
+
+  <section class="loaders">
+    <label class="loader" id="ld-moves">
+      <span class="ltitle">1 · Adjustment / move history</span>
+      <span class="lhint">Odoo export (.xlsx)</span>
+      <input type="file" id="f-moves" accept=".xlsx,.csv">
+      <span class="lstatus" id="s-moves">Not loaded</span>
+    </label>
+    <label class="loader" id="ld-snapshots">
+      <span class="ltitle">2 · Daily stock valuation snapshots</span>
+      <span class="lhint">Odoo export (.xlsx)</span>
+      <input type="file" id="f-snapshots" accept=".xlsx,.csv">
+      <span class="lstatus" id="s-snapshots">Not loaded</span>
+    </label>
+    <label class="loader" id="ld-codeMaster">
+      <span class="ltitle">3 · Code Master</span>
+      <span class="lhint">docs/code-master-template.csv</span>
+      <input type="file" id="f-codeMaster" accept=".csv,.xlsx">
+      <span class="lstatus" id="s-codeMaster">Not loaded</span>
+    </label>
+  </section>
+
+  <div id="banners"></div>
+
+  <section class="controls" id="controls" hidden>
+    <div class="seg" role="tablist" aria-label="Period type">
+      <button data-ptype="weekly" class="on">Weekly (Sat–Fri)</button>
+      <button data-ptype="monthly">Monthly</button>
+    </div>
+    <label>Period <select id="period"></select></label>
+  </section>
+
+  <nav class="tabs" id="tabs" hidden></nav>
+  <main id="view"></main>
+
+  <footer class="foot">
+    Rules implemented: only owner-approved rules (docs/01-shrinkage-process.md, docs/02-code-master-proposal.md §6).
+    No target line is shown (question B pending). Column mapping: dashboard/config.js.
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="xlsx-reader.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

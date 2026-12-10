@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shrinkage Dashboard – Presentation Mode (DEMO DATA)</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="demo-ribbon" role="note">DEMO DATA – NOT ACTUAL COMPANY RESULTS · Reference Code system PROPOSED – pending management approval</div>
+
+  <header class="bar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">SC</div>
+      <div>
+        <div class="t1">Warehouse Shrinkage Control System</div>
+        <div class="t2">Shrinkage Dashboard · Presentation mode <span class="demo-chip">DEMO DATA</span></div>
+      </div>
+    </div>
+    <div class="modes">
+      <a class="btn ghost" href="index.html">◂ Management presentation</a>
+      <span class="mode on" title="You are viewing the demo dataset">● Demo mode</span>
+      <a class="mode" href="../dashboard/index.html" title="Opens the separate real-data dashboard (Odoo XLSX upload)">Real data mode ▸</a>
+    </div>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <div class="seg" role="group" aria-label="Report period type">
+      <button data-ptype="weekly" class="on">Weekly <small>Sat–Fri</small></button>
+      <button data-ptype="monthly">Monthly</button>
+    </div>
+    <div class="periodpick">
+      <button class="iconbtn" id="prev" title="Previous period" aria-label="Previous period">‹</button>
+      <select id="period" aria-label="Period"></select>
+      <button class="iconbtn" id="next" title="Next period" aria-label="Next period">›</button>
+    </div>
+    <div id="pstatus"></div>
+    <div class="spacer"></div>
+    <div class="scope">Scope: Warehouse only · Currency: EGP</div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Dashboard sections"></nav>
+  <main id="view"></main>
+
+  <footer class="foot">
+    <span class="demo-chip">DEMO DATA – NOT ACTUAL COMPANY RESULTS</span>
+    Calculated with the rules engine v2 (dashboard/engine-v2.js): Loss/Gain from Odoo Source → Destination (Warehouse → ADJ = Loss, ADJ → Warehouse = Gain) · Net Adjustment Cost = Gross Loss Cost − Gross Gain Value ·
+    Shrinkage Rate = Net Adjustment Cost ÷ Average Stock Value × 100 · RTV and Pull Back excluded · no target line (pending decision).
+  </footer>
+
+  <script src="../dashboard/engine-v2.js"></script>
+  <script src="demo-data.js"></script>
+  <script src="charts.js"></script>
+  <script src="demo-dashboard.js"></script>
+</body>
+</html>

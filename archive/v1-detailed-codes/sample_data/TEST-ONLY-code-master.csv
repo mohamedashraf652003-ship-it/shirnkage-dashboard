@@ -1,0 +1,8 @@
+﻿Code ID,Operation Group,Code Description,Detailed Explanation,How to Use This Code,Responsible Department,Adjustment Type,Approval Required,Status
+RCV-L99,Receiving,TEST ONLY - not a shrinkage code (test loss),TEST ONLY - not a shrinkage code,TEST ONLY - not a shrinkage code,Receiving,Loss,No,Active
+PCK-L99,Picking,TEST ONLY - not a shrinkage code (test loss),TEST ONLY - not a shrinkage code,TEST ONLY - not a shrinkage code,Warehouse Operations,Loss,No,Active
+CYC-L99,Cycle Count,TEST ONLY - not a shrinkage code (test loss),TEST ONLY - not a shrinkage code,TEST ONLY - not a shrinkage code,Inventory Control,Loss,Yes,Active
+CYC-G99,Cycle Count,TEST ONLY - not a shrinkage code (test gain),TEST ONLY - not a shrinkage code,TEST ONLY - not a shrinkage code,Inventory Control,Gain,Yes,Active
+INV-L99,Inventory,TEST ONLY - not a shrinkage code (test loss),TEST ONLY - not a shrinkage code,TEST ONLY - not a shrinkage code,Inventory Control,Loss,No,Inactive
+RET-G99,Returns,TEST ONLY - not a shrinkage code (test gain),TEST ONLY - not a shrinkage code,TEST ONLY - not a shrinkage code,Returns,Gain,No,Active
+VEN-L99,Receiving,TEST ONLY - not a shrinkage code (deliberately INVALID: prefix/group mismatch),TEST ONLY - not a shrinkage code,TEST ONLY - not a shrinkage code,Purchasing,Loss,No,Active

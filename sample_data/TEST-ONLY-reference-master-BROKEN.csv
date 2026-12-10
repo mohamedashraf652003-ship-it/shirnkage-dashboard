@@ -1,0 +1,9 @@
+﻿Reference Code,Description,Status
+VEN,,Active
+RCV,TEST - Receiving,Active
+PCK,TEST - Picking,Active
+PCK,TEST - Picking duplicate,Active
+CYC,TEST - Cycle Count,Retired
+RET,TEST - Returns,Active
+INV,TEST - Inventory,Active
+ABC,TEST - not a valid code,Active

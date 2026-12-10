@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse Shrinkage Control System – Management Presentation</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="stage-wrap"><div class="stage" id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide title" data-title="Title">
+  <div class="kicker">Management approval · Warehouse</div>
+  <h1>Warehouse Shrinkage Control System</h1>
+  <p class="lead">A standardised Shrinkage Code Master for every warehouse operation,<br>and a dashboard to monitor losses, gains and the Shrinkage Rate.</p>
+  <div class="title-chips"><span>Scope: Warehouse only</span><span>Source: Odoo</span><span>Daily · Weekly (Sat–Fri) · Monthly</span><span>Currency: EGP</span></div>
+  <p style="margin-top:34px"><span class="demo-chip" style="font-size:12.5px">Examples and figures in this deck are DEMO DATA – NOT ACTUAL COMPANY RESULTS</span></p>
+  <footer><span>Stock Control · Warehouse</span><span class="pg"></span></footer>
+</section>
+
+<!-- 2 OVERVIEW -->
+<section class="slide" data-title="1 · Project overview">
+  <div class="kicker">1 · Project overview</div>
+  <h1>Why a Warehouse Shrinkage Control System?</h1>
+  <p class="lead">Inventory adjustments tell us <b>how much</b> stock changed. To control shrinkage we also need to know <b>why</b>, <b>where</b> and <b>who</b> is accountable, measured the same way every week and month.</p>
+  <div class="body cols c3">
+    <div class="box"><div class="num">1</div><h3>Why we need it</h3><ul>
+      <li>Stock losses directly reduce margin and inventory accuracy.</li>
+      <li>Losses and gains must be measured with one agreed method.</li>
+      <li>Management needs a regular, comparable view of warehouse shrinkage.</li></ul></div>
+    <div class="box"><div class="num">2</div><h3>Challenges without a standard</h3><ul>
+      <li>An adjustment records a quantity, not its operational cause.</li>
+      <li>The same cause can be recorded in different ways, so results cannot be compared.</li>
+      <li>Losses and gains can net off and hide problems.</li>
+      <li>Investigation starts late, without a clear owner.</li></ul></div>
+    <div class="box navy"><div class="num" style="background:#fff">3</div><h2>Project objectives</h2><ul>
+      <li>Give every adjustment a standardised <b>Shrinkage Code</b>.</li>
+      <li>Report Gross Loss, Gross Gain and Net separately.</li>
+      <li>Track the <b>Shrinkage Rate</b> against Average Stock Value.</li>
+      <li>Assign accountability to a Responsible Department.</li>
+      <li>Report daily, weekly (Sat–Fri) and monthly.</li></ul></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation</span><span class="pg"></span></footer>
+</section>
+
+<!-- 3 WHY CODES -->
+<section class="slide" data-title="2 · Why shrinkage codes">
+  <div class="kicker">2 · Why we need shrinkage codes</div>
+  <h1>From a quantity discrepancy to an operational cause</h1>
+  <p class="lead">Every inventory adjustment must carry one standardised reason code. The code turns a number into information that can be analysed, owned and acted on.</p>
+  <div class="body">
+    <div class="compare">
+      <div class="rec before"><div class="rl">Without a code: discrepancy only</div>
+        <table>
+          <tr><td>Reference</td><td>WH/ADJ/2026/00412</td></tr>
+          <tr><td>SKU</td><td>KW-FTW-1592 · Kids Sports Shoes</td></tr>
+          <tr><td>Quantity</td><td class="q">−6 units</td></tr>
+          <tr><td>Cause</td><td class="unknown">Unknown</td></tr>
+          <tr><td>Operation</td><td class="unknown">Unknown</td></tr>
+          <tr><td>Accountable department</td><td class="unknown">Unknown</td></tr>
+          <tr><td>Can it be trended or prevented?</td><td class="unknown">No</td></tr>
+        </table></div>
+      <div class="arrow">➜</div>
+      <div class="rec after"><div class="rl">With a code: cause identified <span class="demo-chip">DEMO EXAMPLE</span></div>
+        <table>
+          <tr><td>Shrinkage Code</td><td><span class="code">PCK-L02</span> Damaged during picking / packing</td></tr>
+          <tr><td>Operation Group</td><td>Picking</td></tr>
+          <tr><td>Responsible Department</td><td>Warehouse Operations</td></tr>
+          <tr><td>Adjustment Type</td><td class="t-loss">Loss</td></tr>
+          <tr><td>Adjustment Cost</td><td>6 × EGP 450.00 = <b>EGP 2,700.00</b></td></tr>
+          <tr><td>Reported in</td><td>Gross Loss, Top 10 Loss Codes, Picking, Warehouse Operations</td></tr>
+          <tr><td>Can it be trended or prevented?</td><td><b>Yes</b>, by cause, owner and product</td></tr>
+        </table></div>
+    </div>
+    <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted)">Illustrative example. The code shown comes from the draft list under review and is <b>not an approved company code</b>.</p>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="demo-chip">DEMO EXAMPLE</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 4 GROUPS -->
+<section class="slide" data-title="3 · Seven operation groups">
+  <div class="kicker">3 · Seven warehouse operation groups</div>
+  <h1>Every code belongs to one operation group</h1>
+  <p class="lead">The seven groups cover the warehouse flow from vendor to stock count. The group prefix is the first part of every Shrinkage Code.</p>
+  <div class="body groups">
+    <div class="grp"><div class="px">VEN</div><div class="gn">Vendors</div><p>Discrepancies caused on the supplier side and found in the warehouse.</p></div>
+    <div class="grp"><div class="px">RCV</div><div class="gn">Receiving</div><p>Differences created while unloading, checking and booking receipts.</p></div>
+    <div class="grp"><div class="px">PUT</div><div class="gn">Putaway</div><p>Stock moved to, or placed in, storage locations.</p></div>
+    <div class="grp"><div class="px">PCK</div><div class="gn">Picking</div><p>Picking, packing and shipping orders.</p></div>
+    <div class="grp"><div class="px">CYC</div><div class="gn">Cycle Count</div><p>Differences found by routine counts of locations.</p></div>
+    <div class="grp"><div class="px">RET</div><div class="gn">Returns</div><p>Returned stock that comes back into the warehouse.</p></div>
+    <div class="grp"><div class="px">INV</div><div class="gn">Inventory</div><p>Full physical inventory, confirmed write-offs and data corrections.</p></div>
+  </div>
+  <div class="cols c2" style="margin-top:18px">
+    <div class="box"><h3>Five Responsible Departments</h3><p>Purchasing · Receiving · Warehouse Operations · Inventory Control · Returns</p></div>
+    <div class="box"><h3>Not shrinkage</h3><p><b>RTV</b> (Return to Vendor) and <b>Pull Back</b> are kept in a separate Non-Shrinkage list. They have their own reports and are excluded from the Shrinkage Rate.</p></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation</span><span class="pg"></span></footer>
+</section>
+
+<!-- 5 STRUCTURE -->
+<section class="slide" data-title="4 · Code structure">
+  <div class="kicker">4 · Shrinkage code structure</div>
+  <h1>One format: <span class="code" style="font-size:30px">PREFIX-LNN</span> / <span class="code" style="font-size:30px">PREFIX-GNN</span></h1>
+  <div class="body cols c2" style="grid-template-columns:1.15fr 1fr; align-items:start">
+    <div>
+      <div class="anatomy">
+        <div class="part"><b style="background:var(--brand)">RCV</b><span><b style="all:unset;font-weight:700">PREFIX</b>: the operation group (VEN, RCV, PUT, PCK, CYC, RET, INV)</span></div>
+        <div class="sep">-</div>
+        <div class="part"><b style="background:var(--loss)">L</b><span><b style="all:unset;font-weight:700">L = Loss, G = Gain</b>: must match the Adjustment Type</span></div>
+        <div class="part"><b style="background:#52514e">02</b><span><b style="all:unset;font-weight:700">NN</b>: sequence 01–99 within the group and type</span></div>
+      </div>
+      <div class="box"><h3>Illustrative examples <span class="demo-chip">DEMO</span> <span class="illus-chip">draft, not approved</span></h3>
+        <table class="ex"><tbody>
+          <tr><td><span class="code">RCV-L02</span></td><td>Damaged during unloading / receiving</td><td class="t-loss">Loss</td></tr>
+          <tr><td><span class="code">CYC-G01</span></td><td>Unexplained cycle count overage</td><td class="t-gain">Gain</td></tr>
+          <tr><td><span class="code">PUT-L01</span></td><td>Lost at putaway, not found after search</td><td class="t-loss">Loss</td></tr>
+        </tbody></table></div>
+    </div>
+    <div class="box navy"><h2>Principles</h2><ul style="font-size:15.5px">
+      <li><b>PREFIX-LNN = Loss</b> and <b>PREFIX-GNN = Gain</b>. The direction can be read straight from the ID.</li>
+      <li>Every code represents <b>one specific operational scenario</b>.</li>
+      <li>One code must <b>not</b> combine several unrelated causes.</li>
+      <li>Codes are <b>reviewed and approved before activation</b>.</li>
+      <li>A Code ID is never changed, reused or renumbered. Retired codes become Inactive.</li>
+      <li>Up to 99 loss and 99 gain codes per group.</li></ul></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="demo-chip">DEMO EXAMPLES</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 6 EXAMPLES -->
+<section class="slide" data-title="5 · Operational examples">
+  <div class="kicker">5 · Operational examples by group</div>
+  <h1>What each scenario looks like, and when to record it</h1>
+  <p class="lead" style="margin-bottom:12px"><span class="illus-chip">ILLUSTRATIVE SCENARIOS: draft list under owner review, not approved company policy or codes</span></p>
+  <div class="gtabs" id="gtabs"></div>
+  <div class="body" id="gex" style="overflow:auto"></div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="demo-chip">DEMO / ILLUSTRATIVE</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 7 GOVERNANCE -->
+<section class="slide" data-title="6 · Code Master governance">
+  <div class="kicker">6 · Code Master governance</div>
+  <h1>One controlled Code Master, nine fields</h1>
+  <div class="body cols c2" style="grid-template-columns:1.05fr 1fr; align-items:start">
+    <div><table class="fields"><tbody>
+      <tr><td>1</td><td>Code ID</td><td>Unique, <span class="code">PREFIX-LNN</span> / <span class="code">PREFIX-GNN</span>. Never changed or reused.</td></tr>
+      <tr><td>2</td><td>Operation Group</td><td>One of the seven groups</td></tr>
+      <tr><td>3</td><td>Code Description</td><td>One-line label for reports</td></tr>
+      <tr><td>4</td><td>Detailed Explanation</td><td>The situation the code represents</td></tr>
+      <tr><td>5</td><td>How to Use This Code</td><td>When to use it, when not to, evidence needed</td></tr>
+      <tr><td>6</td><td>Responsible Department</td><td>One of the five departments</td></tr>
+      <tr><td>7</td><td>Adjustment Type</td><td><span class="t-loss">Loss</span> or <span class="t-gain">Gain</span>. Must match L/G in the ID.</td></tr>
+      <tr><td>8</td><td>Approval Required</td><td><b>Yes</b> or <b>No</b> only</td></tr>
+      <tr><td>9</td><td>Status</td><td><b>Active</b> or <b>Inactive</b></td></tr>
+    </tbody></table></div>
+    <div><h2>Six edit rules</h2><ol class="rules">
+      <li><b>Add</b> a code with the next free number in its group and type, all 9 fields filled, Status = Active.</li>
+      <li><b>Never delete</b> a code. Retire it with Status = Inactive. History keeps its code.</li>
+      <li><b>Never reuse or renumber</b> a Code ID.</li>
+      <li><b>Editable:</b> Description, Explanation, How to Use, Department, Approval. <b>Not editable:</b> Group and Type. Retire the code and create a new one instead.</li>
+      <li><b>Reports count only Code Master codes.</b> No code or an unknown code means <b>"Uncoded"</b>. No code is ever assigned silently.</li>
+      <li><b>Storage:</b> one table (Excel/CSV), one row per code.</li></ol></div>
+  </div>
+  <div class="cols c3" style="margin-top:14px">
+    <div class="box"><h3>Approval Required</h3><p>Each code is marked <b>Yes</b> or <b>No</b>. Only Yes/No is stored, with no approver level.</p></div>
+    <div class="box"><h3>Active / Inactive</h3><p>Codes in use are Active. A retired code is set to Inactive. It is never deleted, and historical adjustments keep it.</p></div>
+    <div class="box navy"><h3 style="color:#fff">Before activation</h3><p>Every new code is reviewed and approved before it is set to Active.</p></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation</span><span class="pg"></span></footer>
+</section>
+
+<!-- 8 CALCULATION -->
+<section class="slide" data-title="7 · Shrinkage calculation">
+  <div class="kicker">7 · Shrinkage calculation</div>
+  <h1>How the Shrinkage Rate is calculated</h1>
+  <div class="flow"><div><b>Odoo export</b>Adjustment move history (XLSX)</div><i>›</i><div><b>Cost each line</b>Qty × unit cost at time of move</div><i>›</i><div><b>Classify</b>Shrinkage Code: Loss / Gain</div><i>›</i><div><b>Gross Loss / Gross Gain</b>kept separate</div><i>›</i><div><b>Average Stock Value</b>daily snapshots</div><i>›</i><div><b>Shrinkage Rate</b>weekly &amp; monthly</div></div>
+  <div class="body cols c2" style="grid-template-columns:1.1fr 1fr; align-items:start">
+    <div>
+      <div class="formula light"><div class="fl">Gross Loss Cost · Gross Gain Value</div>Total cost of adjustments under <b>Loss</b> codes · total value under <b>Gain</b> codes</div>
+      <div class="formula"><div class="fl">Net Adjustment Cost</div><b>Gross Loss Cost − Gross Gain Value</b></div>
+      <div class="formula light"><div class="fl">Average Stock Value</div>Σ available daily stock snapshots in the period ÷ number of snapshots</div>
+      <div class="formula"><div class="fl">Shrinkage Rate (%)</div><b>Net Adjustment Cost ÷ Average Stock Value × 100</b></div>
+      <p style="font-size:12.5px;color:var(--ink-2);margin:4px 0 0">Missing unit cost is flagged "Missing Cost" and never replaced. Missing snapshots are flagged and the period is marked incomplete. RTV, Pull Back and uncoded lines are excluded from the rate.</p>
+    </div>
+    <div class="box"><h3>Worked example: <span id="we-period"></span> <span class="demo-chip">DEMO DATA</span></h3>
+      <table class="worked" id="worked"></table>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px">Calculated live from the demo dataset with the same rules as the dashboard.</p></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="demo-chip">DEMO DATA</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 9 DASHBOARD -->
+<section class="slide" data-title="8 · Dashboard reporting">
+  <div class="kicker">8 · Dashboard reporting</div>
+  <h1>What management will see</h1>
+  <div class="body cols c2" style="grid-template-columns:0.82fr 1.18fr; min-height:0">
+    <div><ul class="vlist">
+      <li><b>Daily follow-up</b> of losses, gains and stock snapshots</li>
+      <li><b>Weekly</b> reports (Saturday–Friday) and <b>monthly</b> reports</li>
+      <li><b>Six breakdowns:</b> Operation Group, Shrinkage Code, Responsible Department, Loss vs Gain, Product/SKU, Product Category</li>
+      <li><b>Top 10 Loss Products</b> and <b>Top 10 Loss Codes</b></li>
+      <li><b>Uncoded Adjustments</b> for correction at source</li>
+      <li>Separate <b>RTV</b> and <b>Pull Back</b> reports</li>
+      <li><b>Data Quality:</b> snapshot completeness, Missing Cost, coding compliance</li></ul>
+      <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="cta" href="dashboard.html" target="_blank">Open the live demo dashboard ↗</a></p>
+      <p style="font-size:12px;color:var(--muted)">Live preview on the right. It runs on the DEMO dataset and can be clicked and filtered.</p></div>
+    <div class="preview"><iframe src="dashboard.html" title="Demo dashboard preview" loading="lazy"></iframe></div>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation <span class="demo-chip">DEMO DATA</span></span><span class="pg"></span></footer>
+</section>
+
+<!-- 10 BENEFITS -->
+<section class="slide" data-title="9 · Expected benefits">
+  <div class="kicker">9 · Expected business benefits</div>
+  <h1>What the organisation gains</h1>
+  <div class="body cols c5" style="margin-top:12px">
+    <div class="ben"><div class="ic">📦</div><h3>Better inventory control</h3><p>One standard method for every adjustment, with losses and gains measured separately.</p><div class="by">Enabled by: Code Master, Gross Loss / Gross Gain</div></div>
+    <div class="ben"><div class="ic">🔎</div><h3>Clear loss causes</h3><p>Each adjustment is linked to a specific operational scenario, not just a quantity.</p><div class="by">Enabled by: Shrinkage Code breakdown, Top 10 Loss Codes</div></div>
+    <div class="ben"><div class="ic">👥</div><h3>Accountability</h3><p>Every code has a Responsible Department, so each loss has an owner.</p><div class="by">Enabled by: Responsible Department breakdown</div></div>
+    <div class="ben"><div class="ic">📊</div><h3>Management visibility</h3><p>Shrinkage Rate, Top 10 losses and trends every week and month.</p><div class="by">Enabled by: weekly and monthly reports</div></div>
+    <div class="ben"><div class="ic">⚡</div><h3>Faster action</h3><p>Uncoded lines and data gaps are flagged, so investigation can start without delay.</p><div class="by">Enabled by: Daily follow-up, Uncoded and Data Quality views</div></div>
+  </div>
+  <div class="box navy" style="margin-top:22px"><p style="font-size:16px">Outcome: a <b style="color:#fff">repeatable, auditable</b> view of warehouse shrinkage that the operation, Stock Control and management all read the same way.</p></div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation</span><span class="pg"></span></footer>
+</section>
+
+<!-- 11 APPROVALS -->
+<section class="slide" data-title="10 · Management approval required">
+  <div class="kicker">10 · Management approval required</div>
+  <h1>Decisions needed to move to implementation</h1>
+  <div class="body" style="overflow:auto">
+    <table class="appr"><thead><tr><th>#</th><th>Decision / approval</th><th>What is needed</th></tr></thead><tbody>
+      <tr><td>1</td><td><b>Endorse the process and KPI definitions</b></td><td>Gross Loss, Gross Gain, Net Adjustment Cost, Average Stock Value, Shrinkage Rate; daily, weekly (Sat–Fri) and monthly reporting; warehouse-only scope.</td></tr>
+      <tr><td>2</td><td><b>Mandate a Shrinkage Code on every warehouse adjustment</b></td><td>No inventory adjustment without a valid code. Uncoded lines are reported for correction.</td></tr>
+      <tr><td>3</td><td><b>Approve the Shrinkage Code Master</b></td><td>Review the draft codes (approve / edit / reject each one) before any code is activated.</td></tr>
+      <tr><td>4</td><td><b>Confirm Code Master ownership</b></td><td>Who maintains the Code Master and approves new or changed codes.</td></tr>
+      <tr><td>5</td><td><b>Decide a Shrinkage Rate target or threshold</b></td><td>Not yet defined. The dashboard shows no target line until it is decided.</td></tr>
+      <tr><td>6</td><td><b>Authorise Odoo data access</b></td><td>Sample XLSX exports of the adjustment move history and daily stock valuation, to confirm the columns.</td></tr>
+      <tr><td>7</td><td><b>Confirm the daily stock snapshot schedule</b></td><td>Which days a stock valuation snapshot is taken, so missing days are flagged correctly.</td></tr>
+      <tr><td>8</td><td><b>Confirm the Non-Shrinkage list</b></td><td>Fields for RTV and Pull Back, and whether they need short IDs.</td></tr>
+    </tbody></table>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation</span><span class="pg"></span></footer>
+</section>
+
+<!-- 12 NEXT STEPS -->
+<section class="slide" data-title="Path to implementation">
+  <div class="kicker">Next steps</div>
+  <h1>Path from approval to live reporting</h1>
+  <p class="lead">Each step starts after the decisions on the previous slide. Real Odoo data is loaded only in the separate real-data mode, never mixed with the demo.</p>
+  <div class="body">
+    <div class="steps">
+      <div><b>1 · Approve</b>Process, KPIs and code mandate endorsed</div>
+      <div><b>2 · Code Master</b>Draft codes reviewed and approved codes activated</div>
+      <div><b>3 · Odoo data</b>Sample exports received and columns mapped</div>
+      <div><b>4 · Pilot</b>Dashboard run on real data and results validated</div>
+      <div><b>5 · Train</b>Teams trained on when to use each code</div>
+      <div><b>6 · Report</b>Daily follow-up, weekly and monthly reporting</div>
+    </div>
+    <div style="margin-top:46px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <a class="cta" href="dashboard.html" target="_blank">Open the demo dashboard ↗</a>
+      <a class="cta ghost" href="../dashboard/index.html" target="_blank">Real-data mode (Odoo upload) ↗</a>
+    </div>
+    <p style="margin-top:40px;font-size:24px;color:var(--brand);font-weight:700">Thank you. Questions and decisions.</p>
+  </div>
+  <footer><span class="l">Warehouse Shrinkage Control System · Management presentation</span><span class="pg"></span></footer>
+</section>
+
+</div></div>
+
+<div class="menu" id="menu"></div>
+<div class="nav" id="nav">
+  <button id="b-prev" title="Previous (←)">‹ Prev</button>
+  <span class="count" id="count"></span>
+  <button id="b-next" title="Next (→ / Space)">Next ›</button>
+  <button id="b-menu" title="Slide list (M)">☰ Slides</button>
+  <button id="b-full" title="Full screen (F)">⛶ Full screen</button>
+  <button onclick="window.open('dashboard.html','_blank')" title="Open demo dashboard (D)">📊 Dashboard</button>
+</div>
+
+<script src="../dashboard/engine.js"></script>
+<script src="demo-data.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

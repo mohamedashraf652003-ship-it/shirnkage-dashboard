@@ -1,0 +1,8 @@
+﻿Reference Code,Description,Status
+VEN,TEST - Vendors,Active
+RCV,TEST - Receiving,Active
+PUT,TEST - Putaway,Active
+PCK,TEST - Picking,Active
+CYC,TEST - Cycle Count,Active
+RET,TEST - Returns,Active
+INV,TEST - Inventory (Inactive to test history rule),Inactive

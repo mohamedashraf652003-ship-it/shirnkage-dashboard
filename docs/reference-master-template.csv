@@ -1,0 +1,8 @@
+﻿Reference Code,Description,Status
+VEN,Vendors,Active
+RCV,Receiving,Active
+PUT,Putaway,Active
+PCK,Picking,Active
+CYC,Cycle Count,Active
+RET,Returns,Active
+INV,Inventory,Active
